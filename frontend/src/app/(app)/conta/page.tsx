@@ -69,37 +69,38 @@ function ContaInner() {
   ];
 
   return (
-    <div className="mx-0 grid max-w-6xl gap-6 md:gap-8 lg:-ml-12 lg:w-[calc(100%+3rem)] lg:grid-cols-[minmax(24rem,0.9fr)_minmax(34rem,1.1fr)] lg:items-start xl:grid-cols-[minmax(28rem,0.9fr)_minmax(40rem,1.1fr)]">
-      <section className="superficie-marca relative overflow-hidden rounded-sheet bg-verde-noite p-5 text-areia md:p-8">
+    // Telemóvel: tudo empilhado, cartão do perfil centrado.
+    // Tablet (md): uma coluna; o cartão do perfil fica horizontal (avatar ao lado do nome) para não ocupar o ecrã todo.
+    // Desktop (lg+): perfil numa coluna lateral fixa (sticky) e definições à direita, dentro do contentor da app.
+    <div className="grid gap-6 md:gap-8 lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start xl:grid-cols-[22rem_minmax(0,1fr)] xl:gap-10">
+      <section className="superficie-marca relative overflow-hidden rounded-sheet bg-verde-noite p-5 text-areia md:p-7 lg:sticky lg:top-24">
         <HexGlow />
-        <div className="relative grid justify-items-center gap-4 text-center md:gap-5 lg:justify-items-start lg:text-left">
+        <div className="relative grid justify-items-center gap-4 text-center md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:justify-items-start md:gap-x-6 md:gap-y-5 md:text-left lg:grid-cols-1 lg:gap-5">
           <HexTile tone="salvia" size={80} className="num md:hidden">
             {me.data ? initials(me.data.fullName) : ROLE_LABEL[session.role].charAt(0)}
           </HexTile>
-          <HexTile tone="salvia" size={104} className="num hidden md:inline-flex">
+          <HexTile tone="salvia" size={88} className="num hidden md:inline-flex">
             {me.data ? initials(me.data.fullName) : ROLE_LABEL[session.role].charAt(0)}
           </HexTile>
-          <div className="grid w-full gap-4">
-            <div>
-              <Eyebrow className="text-salvia">{ROLE_LABEL[session.role]}</Eyebrow>
-              {me.data ? (
-                <p className="mt-1 font-titulo text-[26px] leading-tight font-bold text-white md:text-[32px]">{me.data.fullName}</p>
-              ) : (
-                <Skeleton className="mt-2 h-8 w-48 bg-white/10" />
-              )}
-            </div>
-            {me.data && (
-              <ul className="grid gap-2.5 rounded-cartao border border-white/10 bg-white/5 p-3.5 text-left md:gap-2 md:p-4 text-sm text-salvia-tint">
-                <Status icon={Phone} label={me.data.phone} ok={me.data.phoneVerified} okText="confirmado" noText="por confirmar" />
-                {me.data.email && <Status icon={Mail} label={me.data.email} ok={me.data.emailVerified} okText="verificado" noText="por verificar" />}
-                <Status icon={BadgeCheck} label="Identidade" ok={me.data.identityVerified} okText="verificada" noText={me.data.kycStatus === "PENDING" || me.data.kycStatus === "IN_REVIEW" ? "em análise" : me.data.kycStatus === "REJECTED" ? "recusada" : me.data.kycStatus === "INFO_REQUESTED" ? "falta informação" : "por verificar"} />
-              </ul>
+          <div className="w-full min-w-0">
+            <Eyebrow className="text-salvia">{ROLE_LABEL[session.role]}</Eyebrow>
+            {me.data ? (
+              <p className="mt-1 font-titulo text-[26px] leading-tight font-bold break-words text-white md:text-[30px]">{me.data.fullName}</p>
+            ) : (
+              <Skeleton className="mx-auto mt-2 h-8 w-48 bg-white/10 md:mx-0" />
             )}
           </div>
+          {me.data && (
+            <ul className="grid w-full gap-2.5 rounded-cartao border border-white/10 bg-white/5 p-3.5 text-left text-sm text-salvia-tint md:col-span-2 md:p-4 lg:col-span-1">
+              <Status icon={Phone} label={me.data.phone} ok={me.data.phoneVerified} okText="confirmado" noText="por confirmar" />
+              {me.data.email && <Status icon={Mail} label={me.data.email} ok={me.data.emailVerified} okText="verificado" noText="por verificar" />}
+              <Status icon={BadgeCheck} label="Identidade" ok={me.data.identityVerified} okText="verificada" noText={me.data.kycStatus === "PENDING" || me.data.kycStatus === "IN_REVIEW" ? "em análise" : me.data.kycStatus === "REJECTED" ? "recusada" : me.data.kycStatus === "INFO_REQUESTED" ? "falta informação" : "por verificar"} />
+            </ul>
+          )}
         </div>
       </section>
 
-      <div className="grid gap-6 md:gap-7">
+      <div className="grid min-w-0 gap-6 md:gap-7">
         {googleResult && (
           <Callout tone={googleResult.tone} title={googleResult.title}>
             {googleResult.text}
